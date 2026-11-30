@@ -22,6 +22,10 @@ const Mermaid = memo(function Mermaid({ content }: { content: string }) {
     mermaid.initialize({
       startOnLoad: false,
       theme: theme === 'light' ? 'default' : 'dark',
+      // Mermaid 12 defaults to look=neo and layout=elk; keep the pre-12 appearance
+      // to match rfd-api PDF rendering.
+      look: 'classic',
+      layout: 'dagre',
       fontFamily:
         'SuisseIntl, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif',
     })
