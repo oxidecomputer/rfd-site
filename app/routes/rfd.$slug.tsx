@@ -132,10 +132,10 @@ export async function loader({ request, url, params: { slug } }: LoaderFunctionA
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (loaderData && loaderData.rfd) {
     const prefix = loaderData.rfd.title
-      ? `${loaderData.rfd.number} - ${loaderData.rfd.title}`
-      : `${loaderData.rfd.number}`
+      ? `RFD ${loaderData.rfd.number} ${loaderData.rfd.title}`
+      : `RFD ${loaderData.rfd.number}`
     return buildMeta({
-      title: `${prefix} | RFD | Oxide`,
+      title: `${prefix} | Oxide`,
       path: `/rfd/${loaderData.rfd.formattedNumber}`,
       type: 'article',
     })
