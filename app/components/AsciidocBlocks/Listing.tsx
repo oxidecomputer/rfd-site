@@ -5,10 +5,9 @@
  *
  * Copyright Oxide Computer Company
  */
+import { Mermaid } from '@oxide/design-system/diagram'
 import { Title, useConverterContext, type LiteralBlock } from '@oxide/react-asciidoc'
 import cn from 'classnames'
-
-import Mermaid from './Mermaid'
 
 const Listing = ({ node }: { node: LiteralBlock }) => {
   const { document } = useConverterContext()
@@ -28,7 +27,10 @@ const Listing = ({ node }: { node: LiteralBlock }) => {
         <div className="content">
           <pre className={cn('highlight', nowrap ? 'nowrap' : '')}>
             {lang && lang === 'mermaid' ? (
-              <Mermaid content={node.source || ''} />
+              <Mermaid
+                content={node.source || ''}
+                highlighted={typeof node.content === 'string' ? node.content : undefined}
+              />
             ) : (
               <code
                 className={lang && `language-${lang}`}
