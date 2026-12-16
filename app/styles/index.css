@@ -27,6 +27,7 @@
 
 @import '@oxide/design-system/components/asciidoc.css';
 @import '@oxide/design-system/components/button.css';
+@import '@oxide/design-system/components/diagram.css';
 @import '@oxide/design-system/components/spinner.css';
 
 @import './lib/highlight.css';
