@@ -13,6 +13,7 @@ import {
   useIntersectionObserver,
 } from '@oxide/design-system/asciidoc'
 import { Asciidoc, type DocumentBlock, type DocumentSection } from '@oxide/react-asciidoc'
+import { stateDescription } from '@oxide/rfd.ts/state-descriptions'
 import cn from 'classnames'
 import dayjs from 'dayjs'
 import {
@@ -221,6 +222,7 @@ export default function Rfd() {
   const { number, title, state, authors, labels, latestMajorChangeAt, content } = rfd
 
   const pullNumber = parsePullNumFromUrl(rfd.discussion)
+  const description = state ? stateDescription(state) : undefined
 
   const { user, inlineComments, localMode } = useRootLoaderData()
 
@@ -267,14 +269,6 @@ export default function Rfd() {
           </div>
         </Container>
         <div className="border-secondary border-b print:m-auto print:max-w-300 print:rounded-lg print:border">
-          {state && (
-            <PropertyRow
-              label="State"
-              className="hidden capitalize print:block print:border-t-0"
-            >
-              {state}
-            </PropertyRow>
-          )}
           <PropertyRow label="RFD" className="800:hidden print:hidden">
             {number.toString()}
           </PropertyRow>
@@ -324,6 +318,14 @@ export default function Rfd() {
               </ClientOnly>
             </div>
           </PropertyRow>
+          {state && (
+            <PropertyRow label="State">
+              <div>
+                <span className="capitalize">{state}</span>
+                {description && `: ${description}`}
+              </div>
+            </PropertyRow>
+          )}
         </div>
 
         <Container className="800:mt-16 mt-12" isGrid>
@@ -372,11 +374,11 @@ const PropertyRow = ({
     )}
   >
     <Container isGrid>
-      <div className="text-mono-sm text-tertiary 800:col-span-1 1200:col-span-2 print:text-raise relative col-span-4 flex h-10 items-center print:col-span-2">
+      <div className="text-mono-sm text-tertiary 800:col-span-1 1200:col-span-2 print:text-raise relative col-span-4 flex h-10 items-center self-start print:col-span-2">
         <div className="border-secondary absolute top-2 right-0 bottom-2 hidden w-px border-r print:block" />
         {label}
       </div>
-      <div className="text-sans-md text-default 800:col-span-9 1200:col-span-8 col-span-8 flex h-10 items-center print:col-span-10">
+      <div className="text-sans-md text-default 800:col-span-9 1200:col-span-8 col-span-8 flex min-h-10 items-center py-2.5 print:col-span-10">
         {children}
       </div>
     </Container>
