@@ -9,11 +9,12 @@ import { data, type LoaderFunctionArgs } from 'react-router'
 
 import { authenticate, logoutOnAuthError } from '~/services/auth.server'
 import { fetchRfdJobs } from '~/services/rfd.server'
+import { parseRfdNum } from '~/utils/parseRfdNum'
 
 export async function loader({ request, url, params }: LoaderFunctionArgs) {
-  const rfdNumber = parseInt(params.slug || '')
+  const rfdNumber = parseRfdNum(params.slug)
 
-  if (isNaN(rfdNumber)) {
+  if (!rfdNumber) {
     return data({ error: 'Invalid RFD number' }, { status: 400 })
   }
 
